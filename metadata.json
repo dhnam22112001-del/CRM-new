@@ -1,0 +1,6 @@
+{
+  "name": "Holter CRM",
+  "description": "Medical event CRM for Holter ECG launch with Excel import and analytics",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

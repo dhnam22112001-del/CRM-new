@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id           String        @id @default(cuid())
+  full_name    String
+  phone        String        @unique
+  email        String?
+  age          Int?
+  gender       String?
+  status       String        @default("new") // new, contacted, converted, lost
+  note         String?
+  interactions Interaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Interaction {
+  id         String   @id @default(cuid())
+  type       String   // call, meeting, etc.
+  content    String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerId String
+  createdAt  DateTime @default(now())
+}
